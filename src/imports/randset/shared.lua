@@ -52,10 +52,15 @@ function randset:random()
     end
 end
 
-return {
-    chance_pool = setmetatable({ new = randset.new }, {
-        __call = function(t, ...)
-            return randset.new(...)
-        end,
-    }),
-}
+local out_class = setmetatable({ new = randset.new }, {
+    __index = function(t, k)
+        if (k == "chance_pool") then
+            return t
+        end
+    end,
+    __call = function(t, ...)
+        return randset.new(...)
+    end,
+})
+
+return out_class
